@@ -1,0 +1,7 @@
+{
+  "editor.rulers": [88],
+
+  "[python]": {
+    "editor.rulers": [88]
+  }
+}
