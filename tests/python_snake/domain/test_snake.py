@@ -74,20 +74,22 @@ def test_snake_grow():
 
     snake.grow()
     expected_body_after_grow = [
-        Position(5, 4), 
-        Position(5, 5), 
-        Position(5, 6), 
-        Position(5, 7)]
+        Position(5, 4),
+        Position(5, 5),
+        Position(5, 6),
+        Position(5, 7),
+    ]
     assert snake.body == tuple(expected_body_after_grow)
 
 
 def test_snake_collision_with_self():
     initial_body = [
-        Position(5, 5), 
-        Position(5, 6), 
+        Position(5, 5),
+        Position(5, 6),
         Position(5, 7),
         Position(5, 8),
-        Position(5, 9)]
+        Position(5, 9),
+    ]
     snake = Snake("TestSnake", "green", initial_body, Direction.UP)
 
     assert snake.has_collision_with_self() is False

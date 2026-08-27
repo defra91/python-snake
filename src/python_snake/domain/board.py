@@ -19,18 +19,15 @@ class Board:
         return 0 <= position.x < self.width and 0 <= position.y < self.height
 
     def generate_food_position(
-            self, 
-            snakes: Sequence[Snake], 
-            existing_food: Sequence[Food]) -> Position:
-        """Generate a random position for food 
+        self, snakes: Sequence[Snake], existing_food: Sequence[Food]
+    ) -> Position:
+        """Generate a random position for food
         that is not occupied by any snake or existing food."""
         occupied_positions = {segment for snake in snakes for segment in snake.body}
         occupied_positions.update(food.position for food in existing_food)
 
         all_positions = {
-            Position(x, y)
-            for x in range(self.width)
-            for y in range(self.height)
+            Position(x, y) for x in range(self.width) for y in range(self.height)
         }
 
         available_positions = list(all_positions - set(occupied_positions))

@@ -7,11 +7,12 @@ from python_snake.domain.position import Position
 
 class Snake:
     def __init__(
-            self, 
-            name: str,
-            color: str,
-            initial_body: Sequence[Position], 
-            initial_direction: Direction):
+        self,
+        name: str,
+        color: str,
+        initial_body: Sequence[Position],
+        initial_direction: Direction,
+    ):
         if not initial_body:
             raise ValueError("Snake must have at least one segment in its body.")
 
@@ -21,7 +22,7 @@ class Snake:
 
         self.name = normalized_name
         self.color = color
-        
+
         self._body: deque[Position] = deque(initial_body)
         self.direction: Direction = initial_direction
 
@@ -29,10 +30,10 @@ class Snake:
     def head(self) -> Position:
         """Returns the current position of the snake's head."""
         return self._body[0]
-    
+
     @property
     def body(self) -> tuple[Position, ...]:
-        """Returns a tuple representing 
+        """Returns a tuple representing
         the current positions of the snake's body segments.
         """
         return tuple(self._body)

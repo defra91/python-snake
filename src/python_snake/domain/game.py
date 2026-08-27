@@ -18,7 +18,7 @@ class Game:
     def tick(self) -> None:
         """Advance the game state by one tick.
 
-        This method moves the snake, checks for collisions, 
+        This method moves the snake, checks for collisions,
         and handles food consumption.
         """
         if self.is_game_over:
@@ -27,8 +27,10 @@ class Game:
         self.snake.move()
 
         # Check for collisions with walls or self
-        if not self.board.is_within_bounds(self.snake.head) \
-            or self.snake.has_collided():
+        if (
+            not self.board.is_within_bounds(self.snake.head)
+            or self.snake.has_collided()
+        ):
             self.is_game_over = True
             return
 
@@ -45,5 +47,3 @@ class Game:
 
     def add_food(self, food):
         self.food_items.append(food)
-
-    

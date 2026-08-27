@@ -45,10 +45,11 @@ def test_is_within_bounds():
 def test_generate_food_position_no_available_space():
     board = Board(2, 2)
     snake = Snake(
-        "Snake", 
-        "red", 
+        "Snake",
+        "red",
         [Position(0, 0), Position(0, 1), Position(1, 0), Position(1, 1)],
-        Direction.UP)
+        Direction.UP,
+    )
     existing_food = []
 
     with pytest.raises(ValueError):
@@ -57,11 +58,7 @@ def test_generate_food_position_no_available_space():
 
 def test_generate_food_position_with_available_space():
     board = Board(3, 3)
-    snake = Snake(
-        "Snake", 
-        "red", 
-        [Position(0, 0), Position(0, 1)],
-        Direction.UP)
+    snake = Snake("Snake", "red", [Position(0, 0), Position(0, 1)], Direction.UP)
     existing_food = [Food(Position(1, 1), name="Apple", color="Red", grow_factor=1)]
 
     food_position = board.generate_food_position([snake], existing_food)
